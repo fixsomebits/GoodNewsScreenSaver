@@ -1,0 +1,11 @@
+# GoodNewsScreenSaver - online notice list
+#
+# The screen saver downloads this file at most once a day (if "Use the online list of withdrawn feeds" is on).
+# It can only SWITCH FEEDS OFF - it never adds addresses or content.
+#
+# Format: feed-id-or-host | disable | reason
+#   feed id:  the id of a built-in feed (see src/feeds.cpp), e.g.  gnn | disable | publisher asked for removal
+#   host:     the host name of a feed address, without "www.", e.g.  example.org | disable | feed discontinued
+#
+# Publishers who do not want their feed to be offered: please open an issue - the feed is removed here at once
+# and from the built-in list with the next release.

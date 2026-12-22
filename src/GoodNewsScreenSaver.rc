@@ -1,0 +1,150 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// GoodNewsScreenSaver - Copyright (c) 2026 Markus Debus
+// See LICENSE and NOTICE for details.
+
+#include <windows.h>
+#include <commctrl.h>
+#include "resource.h"
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+IDI_APP     ICON    "GoodNewsScreenSaver.ico"
+
+// User interface languages - every RCDATA resource named LANG_<code> is offered automatically.
+LANG_EN     RCDATA  "../lang/en.txt"
+LANG_DE     RCDATA  "../lang/de.txt"
+LANG_FR     RCDATA  "../lang/fr.txt"
+LANG_ES     RCDATA  "../lang/es.txt"
+LANG_IT     RCDATA  "../lang/it.txt"
+LANG_PT     RCDATA  "../lang/pt.txt"
+LANG_NL     RCDATA  "../lang/nl.txt"
+LANG_PL     RCDATA  "../lang/pl.txt"
+LANG_RO     RCDATA  "../lang/ro.txt"
+LANG_CS     RCDATA  "../lang/cs.txt"
+LANG_SV     RCDATA  "../lang/sv.txt"
+LANG_DA     RCDATA  "../lang/da.txt"
+LANG_NB     RCDATA  "../lang/nb.txt"
+LANG_FI     RCDATA  "../lang/fi.txt"
+1           24      "GoodNewsScreenSaver.manifest"
+
+// String 1 is the name Windows shows in the screen saver list.
+STRINGTABLE
+BEGIN
+    1 "GoodNewsScreenSaver"
+END
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION VER_MAJOR,VER_MINOR,VER_PATCH,VER_BUILD
+ PRODUCTVERSION VER_MAJOR,VER_MINOR,VER_PATCH,VER_BUILD
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "fixsomebits"
+            VALUE "FileDescription", "FixSomeBits GoodNewsScreenSaver - Screen saver with current positive news and optional general news"
+            VALUE "FileVersion", VER_STRING
+            VALUE "InternalName", "GoodNewsScreenSaver"
+            VALUE "LegalCopyright", "(c) 2026 Markus Debus"
+            VALUE "OriginalFilename", "GoodNewsScreenSaver.scr"
+            VALUE "ProductName", "FixSomeBits GoodNewsScreenSaver"
+            VALUE "ProductVersion", VER_STRING
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
+
+IDD_CONFIG DIALOGEX 0, 0, 690, 364
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "FixSomeBits GoodNewsScreenSaver - Settings"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    GROUPBOX        "Appearance", IDC_GRP_APPEARANCE, 7, 4, 233, 120
+    LTEXT           "Color theme:", IDC_LBL_THEME, 14, 19, 76, 8
+    COMBOBOX        IDC_THEME, 92, 17, 141, 160, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Font:", IDC_LBL_FONT, 14, 37, 76, 8
+    COMBOBOX        IDC_FONT, 92, 35, 141, 200, CBS_DROPDOWN | CBS_AUTOHSCROLL | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Text size:", IDC_LBL_SIZE, 14, 55, 76, 8
+    CONTROL         "", IDC_TEXTSIZE, TRACKBAR_CLASSA, TBS_AUTOTICKS | WS_TABSTOP, 88, 52, 116, 15
+    LTEXT           "5", IDC_TEXTSIZE_VAL, 207, 55, 28, 8
+    LTEXT           "Display time:", IDC_LBL_DISPLAY, 14, 73, 76, 8
+    CONTROL         "", IDC_DISPLAY, TRACKBAR_CLASSA, TBS_AUTOTICKS | WS_TABSTOP, 88, 70, 116, 15
+    LTEXT           "15 s", IDC_DISPLAY_VAL, 207, 73, 28, 8
+    AUTOCHECKBOX    "Show teaser", IDC_TEASER, 14, 91, 108, 10
+    AUTOCHECKBOX    "QR code for the article", IDC_QRCODE, 125, 91, 108, 10
+    AUTOCHECKBOX    "Animated background", IDC_ANIMBG, 14, 106, 108, 10
+    AUTOCHECKBOX    "Status bar with clock", IDC_STATUSBAR, 125, 106, 108, 10
+
+    GROUPBOX        "Monitors", IDC_GRP_MONITORS, 7, 128, 233, 44
+    COMBOBOX        IDC_MONITOR, 14, 140, 219, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    AUTOCHECKBOX    "Show the same news on all monitors", IDC_SAMEONALL, 14, 157, 219, 10
+
+    GROUPBOX        "Mouse", IDC_GRP_MOUSE, 7, 176, 233, 62
+    AUTOCHECKBOX    "Do not close when the mouse is moved", IDC_INTERACTIVE, 14, 189, 219, 10
+    LTEXT           "", IDC_INTERACTIVE_INFO, 26, 202, 207, 32
+
+    GROUPBOX        "Language", IDC_GRP_LANGUAGE, 7, 242, 233, 30
+    COMBOBOX        IDC_LANGUAGE, 14, 253, 219, 220, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "", IDC_LEGAL, 7, 277, 233, 62
+
+    GROUPBOX        "Positive news", IDC_GRP_GOOD, 247, 4, 215, 180
+    CONTROL         "", IDC_FEEDS, WC_TREEVIEWA, TVS_SHOWSELALWAYS | TVS_DISABLEDRAGDROP | WS_BORDER | WS_TABSTOP, 254, 16, 201, 142
+    PUSHBUTTON      "All", IDC_ALL, 254, 162, 38, 14
+    PUSHBUTTON      "None", IDC_NONE, 295, 162, 38, 14
+    PUSHBUTTON      "Own feeds...", IDC_CUSTOM, 336, 162, 62, 14
+    RTEXT           "", IDC_GOOD_COUNT, 400, 165, 55, 8, SS_NOPREFIX
+
+    GROUPBOX        "General news", IDC_GRP_NEWS, 468, 4, 215, 180
+    CONTROL         "", IDC_NEWSFEEDS, WC_TREEVIEWA, TVS_SHOWSELALWAYS | TVS_DISABLEDRAGDROP | WS_BORDER | WS_TABSTOP, 475, 16, 201, 142
+    PUSHBUTTON      "All", IDC_ALL2, 475, 162, 38, 14
+    PUSHBUTTON      "None", IDC_NONE2, 516, 162, 38, 14
+    PUSHBUTTON      "Own feeds...", IDC_CUSTOM2, 557, 162, 62, 14
+    RTEXT           "", IDC_NEWS_COUNT, 621, 165, 55, 8, SS_NOPREFIX
+
+    GROUPBOX        "News sources", IDC_GRP_FEEDS, 247, 188, 436, 98
+    LTEXT           "Ratio of positive to general news:", IDC_LBL_RATIO, 254, 202, 172, 8
+    CONTROL         "", IDC_RATIO, TRACKBAR_CLASSA, TBS_AUTOTICKS | WS_TABSTOP, 428, 199, 178, 15
+    LTEXT           "75 % / 25 %", IDC_RATIO_VAL, 610, 202, 66, 8
+    LTEXT           "Update every:", IDC_LBL_REFRESH, 254, 220, 110, 8
+    COMBOBOX        IDC_REFRESH, 366, 218, 118, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Check now", IDC_CHECK, 600, 217, 76, 14
+    LTEXT           "Maximum age of news:", IDC_LBL_MAXAGE, 254, 237, 110, 8
+    COMBOBOX        IDC_MAXAGE, 366, 235, 118, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    AUTOCHECKBOX    "Skip news without text", IDC_SKIPNOTEXT, 490, 237, 186, 10
+    AUTOCHECKBOX    "Use the online list of withdrawn feeds", IDC_NOTICES, 254, 252, 422, 10
+    LTEXT           "", IDC_FEEDINFO, 254, 265, 422, 18, SS_NOPREFIX
+
+    GROUPBOX        "Filter: hide news containing these words", IDC_GRP_FILTER, 247, 290, 436, 48
+    LTEXT           "Positive news (one per line):", IDC_LBL_BLOCKED, 254, 301, 201, 8
+    EDITTEXT        IDC_BLOCKED, 254, 311, 201, 23, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "General news (one per line):", IDC_LBL_BLOCKED2, 475, 301, 201, 8
+    EDITTEXT        IDC_BLOCKED2, 475, 311, 201, 23, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL | WS_TABSTOP
+
+    PUSHBUTTON      "About...", IDC_ABOUT, 7, 343, 64, 14
+    PUSHBUTTON      "Defaults", IDC_DEFAULTS, 75, 343, 64, 14
+    PUSHBUTTON      "Test", IDC_TEST, 143, 343, 64, 14
+    DEFPUSHBUTTON   "OK", IDOK, 551, 343, 64, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 619, 343, 64, 14
+END
+
+IDD_CUSTOM DIALOGEX 0, 0, 420, 272
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Own news feeds"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "", IDC_CUSTOM_HELP, 7, 6, 406, 32
+    EDITTEXT        IDC_CUSTOM_EDIT, 7, 41, 406, 190, ES_MULTILINE | ES_AUTOVSCROLL | ES_AUTOHSCROLL | ES_WANTRETURN | WS_VSCROLL | WS_HSCROLL | WS_TABSTOP
+    LTEXT           "", IDC_CUSTOM_INFO, 7, 235, 406, 10
+    PUSHBUTTON      "Import...", IDC_IMPORT, 7, 251, 66, 14
+    PUSHBUTTON      "Export...", IDC_EXPORT, 77, 251, 66, 14
+    DEFPUSHBUTTON   "OK", IDOK, 295, 251, 56, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 357, 251, 56, 14
+END

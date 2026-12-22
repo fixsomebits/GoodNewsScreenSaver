@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+<title>Gute Nachrichten &#8211; Testfeed</title>
+<link>https://example.org</link>
+<language>de</language>
+<item>
+  <title>Energieverbrauch in Deutschland auf Rekordtief, weniger Morde in Baltimore, Tiere als Reality-Stars</title>
+  <link>https://example.org/2026/12/16/energie/</link>
+  <pubDate>Wed, 16 Dec 2026 14:09:38 +0000</pubDate>
+  <guid isPermaLink="false">https://example.org/?p=123</guid>
+  <description><![CDATA[<p>In der heutigen Ausgabe: Der Energieverbrauch sinkt&nbsp;&ndash; und die Stra&szlig;en werden sicherer&hellip; [&#8230;]</p>
+<p>The post <a href="https://example.org/x">Energieverbrauch</a> appeared first on <a href="https://example.org">Example</a>.</p>]]></description>
+  <content:encoded><![CDATA[<p>Langer Volltext</p>]]></content:encoded>
+</item>
+<item>
+  <title>Bessere Wasserversorgung rettet Millionen</title>
+  <link>https://example.org/wasser/</link>
+  <pubDate>Mon, 14 Dec 2026 15:11:56 +0100</pubDate>
+  <description>&lt;p&gt;Doppelt &amp;amp; escaped &lt;b&gt;HTML&lt;/b&gt; &amp;#8222;Zitat&amp;#8220;&lt;/p&gt;</description>
+</item>
+<item>
+  <title>Ohne Link</title>
+  <description>Diese Meldung hat keinen Link und wird verworfen.</description>
+</item>
+<item>
+  <title>Javascript-Link</title>
+  <link>javascript:alert(1)</link>
+</item>
+<item>
+  <title>Bessere Wasserversorgung rettet Millionen</title>
+  <link>https://example.org/wasser/</link>
+</item>
+</channel>
+</rss>
